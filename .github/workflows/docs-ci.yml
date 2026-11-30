@@ -26,7 +26,7 @@ jobs:
 
       # 2. Quét liên kết hỏng (Link Checker - 404)
       - name: Check Broken Links (Lychee)
-        uses: lycheeverse/lychee-action@22134d37a1fff6c2974df9c92a7c7e1e86a08f9c # v1.9.0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --verbose --no-progress './docs/**/*.md' './README.md' './CONTRIBUTING.md' './CHANGELOG.md' './SECURITY.md'
           fail: true # v1.9.0 mặc định fail=false, link hỏng sẽ không chặn pipeline
