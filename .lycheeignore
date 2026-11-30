@@ -1,6 +1,3 @@
-# Trang GitHub Pages chỉ tồn tại sau lần deploy đầu tiên.
-# Nội dung trang được kiểm tra bằng "mkdocs build --strict" thay cho lychee.
-https://zeronkt205.github.io/pydataclean/
 # Liên kết xem thử chạy trên máy cá nhân
 http://127.0.0.1:8000
 # Trang tạo advisory yêu cầu đăng nhập nên luôn trả về 404 với khách
