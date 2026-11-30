@@ -28,5 +28,7 @@ jobs:
       - name: Install package
         run: pip install -e ".[dev]"
 
+      # Ví dụ trong tài liệu được kiểm tra ở docs-ci.yml với pandas 3 (Python 3.12),
+      # vì Python 3.10 chỉ cài được pandas 2 nên kết quả hiển thị khác.
       - name: Run tests with 100% coverage gate
-        run: pytest --cov=pydataclean --cov-report=term-missing --cov-fail-under=100 -W error
+        run: pytest tests/test_cleaner.py --cov=pydataclean --cov-report=term-missing --cov-fail-under=100 -W error
