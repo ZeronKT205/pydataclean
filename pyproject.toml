@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pydataclean"
-version = "1.2.0"
+version = "1.2.1"
 description = "Thư viện làm sạch dữ liệu tự động cho Pandas DataFrame"
 readme = "README.md"
 license = "MIT"
