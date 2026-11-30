@@ -1060,7 +1060,7 @@
 </tr>
 <tr>
 <td><code>null_values</code></td>
-<td><code>Iterable[Any] \| None</code></td>
+<td><code>Iterable[Any]</code> hoặc <code>None</code></td>
 <td><code>None</code></td>
 <td>Các giá trị cần coi là khuyết thiếu, ngoài <code>None</code> và <code>NaN</code>. Giá trị số khớp cả dạng chuỗi của nó, ví dụ <code>-999</code> khớp <code>"-999"</code>.</td>
 </tr>
@@ -1111,7 +1111,7 @@
 <tbody>
 <tr>
 <td><code>fill_values_</code></td>
-<td><code>dict[str, Any] \| None</code></td>
+<td><code>dict[str, Any]</code> hoặc <code>None</code></td>
 <td>Ánh xạ tên cột sang giá trị điền. Là <code>None</code> trước khi gọi <code>fit</code>. Cột số toàn khuyết thiếu có giá trị <code>NaN</code> và sẽ không được điền.</td>
 </tr>
 <tr>
@@ -1177,7 +1177,7 @@ Mọi tham số khởi tạo của <code>AutoCleaner</code> đều truyền đư
 </tr>
 <tr>
 <td><code>columns</code></td>
-<td><code>Iterable[str] \| None</code></td>
+<td><code>Iterable[str]</code> hoặc <code>None</code></td>
 <td><code>None</code></td>
 <td>Các cột cần kiểm tra. <code>None</code> nghĩa là mọi cột số.</td>
 </tr>
