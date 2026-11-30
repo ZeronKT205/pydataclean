@@ -96,3 +96,11 @@ def test_numeric_null_marker_matches_its_string_form():
     df = pd.DataFrame({"score": ["8.5", "-999", "7.0"]})
     out = AutoCleaner(null_values=[-999]).fit_transform(df)
     assert out["score"].tolist() == [8.5, 7.75, 7.0]
+
+
+def test_string_dtype_columns_are_handled_like_object_columns():
+    # pandas 3 lưu chuỗi ở StringDtype; dtype="string" tái hiện điều đó trên cả pandas 2.
+    df = pd.DataFrame({"price": [" 10", "-999", None]}, dtype="string")
+    out = AutoCleaner(null_values=[-999]).fit_transform(df)
+    assert pd.api.types.is_numeric_dtype(out["price"])
+    assert out["price"].tolist() == [10.0, 10.0, 10.0]

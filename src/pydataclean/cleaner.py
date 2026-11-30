@@ -64,7 +64,8 @@ class AutoCleaner:
             df = df.replace(markers, np.nan).infer_objects()
         if self.convert_dtypes:
             for column in df.columns:
-                if df[column].dtype == object:
+                # pandas 2 lưu chuỗi ở kiểu object, pandas 3 dùng kiểu "str" (StringDtype).
+                if df[column].dtype == object or isinstance(df[column].dtype, pd.StringDtype):
                     stripped = df[column].map(lambda v: v.strip() if isinstance(v, str) else v)
                     stripped = stripped.replace("", np.nan)
                     numeric = pd.to_numeric(stripped, errors="coerce")
