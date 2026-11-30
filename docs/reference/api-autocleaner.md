@@ -23,7 +23,7 @@ AutoCleaner(
 | --- | --- | --- | --- |
 | `numeric_strategy` | `str` | `"median"` | Cách tính giá trị điền cho cột số. Chỉ nhận `"median"` hoặc `"mean"`. |
 | `categorical_fill` | `Any` | `"Unknown"` | Giá trị điền cho mọi cột không phải số. |
-| `null_values` | `Iterable[Any] \| None` | `None` | Các giá trị cần coi là khuyết thiếu, ngoài `None` và `NaN`. Giá trị số khớp cả dạng chuỗi của nó, ví dụ `-999` khớp `"-999"`. |
+| `null_values` | `Iterable[Any]` hoặc `None` | `None` | Các giá trị cần coi là khuyết thiếu, ngoài `None` và `NaN`. Giá trị số khớp cả dạng chuỗi của nó, ví dụ `-999` khớp `"-999"`. |
 | `convert_dtypes` | `bool` | `True` | Nếu `True`: cắt khoảng trắng hai đầu chuỗi, coi chuỗi rỗng là khuyết thiếu, đổi cột chuỗi toàn số sang kiểu số. |
 
 ### Phương thức
@@ -38,7 +38,7 @@ AutoCleaner(
 
 | Thuộc tính | Kiểu | Mô tả |
 | --- | --- | --- |
-| `fill_values_` | `dict[str, Any] \| None` | Ánh xạ tên cột sang giá trị điền. Là `None` trước khi gọi `fit`. Cột số toàn khuyết thiếu có giá trị `NaN` và sẽ không được điền. |
+| `fill_values_` | `dict[str, Any]` hoặc `None` | Ánh xạ tên cột sang giá trị điền. Là `None` trước khi gọi `fit`. Cột số toàn khuyết thiếu có giá trị `NaN` và sẽ không được điền. |
 | `report_` | `dict[str, int]` | Ánh xạ tên cột sang số ô đã điền ở lần `transform` gần nhất. Cột không có ô nào được điền sẽ không xuất hiện. |
 
 ### Ngoại lệ
@@ -76,7 +76,7 @@ detect_outliers(
 | Tham số | Kiểu | Mặc định | Mô tả |
 | --- | --- | --- | --- |
 | `data_frame` | `pandas.DataFrame` | bắt buộc | Dữ liệu cần kiểm tra. Không bị thay đổi. |
-| `columns` | `Iterable[str] \| None` | `None` | Các cột cần kiểm tra. `None` nghĩa là mọi cột số. |
+| `columns` | `Iterable[str]` hoặc `None` | `None` | Các cột cần kiểm tra. `None` nghĩa là mọi cột số. |
 | `factor` | `float` | `1.5` | Hệ số nhân IQR. `3` thường dùng để chỉ bắt ngoại lai cực đoan. |
 
 Trả về DataFrame kiểu `bool`, cùng index, chỉ gồm các cột đã kiểm tra. Giá trị
