@@ -1025,7 +1025,9 @@ dụng lộ trình 3 bước theo Semantic Versioning:</p>
 <ul>
 <li>Mọi cột số dùng chung một chiến lược. Chưa thể chọn chiến lược riêng cho từng cột.</li>
 <li><code>null_values</code> áp dụng cho toàn bảng, chưa thể khai báo riêng theo cột.</li>
-<li>Thư viện chỉ điền giá trị khuyết, chưa phát hiện hay xử lý giá trị ngoại lai.</li>
+<li><code>detect_outliers()</code> (chưa phát hành) chỉ <strong>đánh dấu</strong> ngoại lai. Thư viện không tự xóa
+  hay thay thế chúng, vì một giá trị bất thường có thể là lỗi nhập liệu nhưng cũng có
+  thể là dữ liệu thật quan trọng. Quyết định đó thuộc về người phân tích.</li>
 </ul>
 
 

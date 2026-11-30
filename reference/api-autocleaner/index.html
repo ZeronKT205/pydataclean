@@ -756,6 +756,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detect_outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#thay-oi-pha-vo-tuong-thich-va-deprecation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -966,6 +977,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detect_outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_outliers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#thay-oi-pha-vo-tuong-thich-va-deprecation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1003,7 +1025,7 @@
 
 <h1 id="autocleaner-api">AutoCleaner API<a class="headerlink" href="#autocleaner-api" title="Permanent link">&para;</a></h1>
 <p>Tài liệu tra cứu cho phiên bản <strong>1.2.x</strong>. Mọi tên đều được xuất từ gói gốc:</p>
-<div class="highlight"><pre><span></span><code>from pydataclean import AutoCleaner, clean
+<div class="highlight"><pre><span></span><code>from pydataclean import AutoCleaner, clean, detect_outliers
 </code></pre></div>
 <h2 id="autocleaner"><code>AutoCleaner</code><a class="headerlink" href="#autocleaner" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>AutoCleaner(
@@ -1127,6 +1149,80 @@
 </code></pre></div>
 <p>Hàm tiện ích, tương đương <code>AutoCleaner(**kwargs).fit_transform(data_frame)</code>.
 Mọi tham số khởi tạo của <code>AutoCleaner</code> đều truyền được qua <code>**kwargs</code>.</p>
+<h2 id="detect_outliers"><code>detect_outliers</code><a class="headerlink" href="#detect_outliers" title="Permanent link">&para;</a></h2>
+<p>Chưa phát hành, có trên nhánh <code>main</code> (mục <code>[Unreleased]</code> của CHANGELOG).</p>
+<div class="highlight"><pre><span></span><code>detect_outliers(
+    data_frame: pandas.DataFrame,
+    columns: Iterable[str] | None = None,
+    factor: float = 1.5,
+) -&gt; pandas.DataFrame
+</code></pre></div>
+<p>Đánh dấu giá trị nằm ngoài khoảng <code>[Q1 - factor*IQR, Q3 + factor*IQR]</code>, với
+<code>IQR = Q3 - Q1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Tham số</th>
+<th>Kiểu</th>
+<th>Mặc định</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data_frame</code></td>
+<td><code>pandas.DataFrame</code></td>
+<td>bắt buộc</td>
+<td>Dữ liệu cần kiểm tra. Không bị thay đổi.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>Iterable[str] \| None</code></td>
+<td><code>None</code></td>
+<td>Các cột cần kiểm tra. <code>None</code> nghĩa là mọi cột số.</td>
+</tr>
+<tr>
+<td><code>factor</code></td>
+<td><code>float</code></td>
+<td><code>1.5</code></td>
+<td>Hệ số nhân IQR. <code>3</code> thường dùng để chỉ bắt ngoại lai cực đoan.</td>
+</tr>
+</tbody>
+</table>
+<p>Trả về DataFrame kiểu <code>bool</code>, cùng index, chỉ gồm các cột đã kiểm tra. Giá trị
+khuyết thiếu luôn là <code>False</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Ngoại lệ</th>
+<th>Khi nào</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError</code></td>
+<td><code>data_frame</code> không phải DataFrame, hoặc cột trong <code>columns</code> không phải kiểu số.</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>factor</code> nhỏ hơn hoặc bằng 0.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydataclean</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_outliers</span>
+
+<span class="n">salaries</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"salary"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="kc">None</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">detect_outliers</span><span class="p">(</span><span class="n">salaries</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>   salary
+0   False
+1   False
+2   False
+3   False
+4    True
+5   False
+</code></pre></div>
 <h2 id="thay-oi-pha-vo-tuong-thich-va-deprecation">Thay đổi phá vỡ tương thích và deprecation<a class="headerlink" href="#thay-oi-pha-vo-tuong-thich-va-deprecation" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
