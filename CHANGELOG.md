@@ -1,10 +1,18 @@
 # Changelog
 
 Tất cả các thay đổi đáng chú ý của dự án này sẽ được ghi nhận tại đây.
-Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/),
+Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
 ## [Unreleased]
+
+## [1.2.1] - 2026-11-30
+
+### Fixed
+
+- Tương thích pandas 3: cột chuỗi kiểu `str` (StringDtype) nay được chuyển đổi kiểu
+  và so khớp `null_values` giống cột `object` của pandas 2.
+- Sửa liên kết hỏng tới Keep a Changelog trong `CHANGELOG.md`, do CI lychee phát hiện.
 
 ## [1.2.0] - 2026-11-30
 
@@ -65,7 +73,8 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 - Điền cột số bằng `"mean"` hoặc `"median"`, điền cột chữ bằng một hằng số.
 - Hàm tiện ích `clean()` làm sạch DataFrame trong một lệnh.
 
-[Unreleased]: https://github.com/ZeronKT205/pydataclean/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ZeronKT205/pydataclean/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/ZeronKT205/pydataclean/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ZeronKT205/pydataclean/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ZeronKT205/pydataclean/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ZeronKT205/pydataclean/releases/tag/v1.0.0

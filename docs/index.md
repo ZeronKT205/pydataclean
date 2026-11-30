@@ -33,7 +33,7 @@ Tài liệu tuân theo khung [Diátaxis](https://diataxis.fr/), chia nội dung 
 ## Cài đặt nhanh
 
 ```bash
-pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.0"
+pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.1"
 ```
 
 Mã nguồn: <https://github.com/ZeronKT205/pydataclean>

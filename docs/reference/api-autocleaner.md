@@ -1,6 +1,6 @@
 # AutoCleaner API
 
-Tài liệu tra cứu cho phiên bản **1.2.0**. Mọi tên đều được xuất từ gói gốc:
+Tài liệu tra cứu cho phiên bản **1.2.x**. Mọi tên đều được xuất từ gói gốc:
 
 ```text
 from pydataclean import AutoCleaner, clean

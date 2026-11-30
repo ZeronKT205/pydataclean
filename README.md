@@ -44,7 +44,7 @@ Yêu cầu Python 3.10 trở lên. Gói chưa được phát hành lên PyPI, h�
 từ GitHub theo tag phiên bản:
 
 ```bash
-pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.0"
+pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.1"
 ```
 
 ## 📚 Tài liệu chi tiết

@@ -10,7 +10,7 @@ Thời gian: khoảng 10 phút.
 Mở terminal và chạy:
 
 ```bash
-pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.0"
+pip install "git+https://github.com/ZeronKT205/pydataclean.git@v1.2.1"
 ```
 
 Lệnh này cài PyDataClean cùng `pandas` và `numpy`.
@@ -36,12 +36,15 @@ Chạy tệp, bạn sẽ thấy:
    name   age     city
 0    An  20.0   Hà Nội
 1  Bình   NaN  Đà Nẵng
-2  None  22.0     None
+2   NaN  22.0      NaN
 3  Dũng  35.0      Huế
 ```
 
 Có 3 ô trống: một tên, một tuổi và một thành phố. Pandas hiển thị ô trống là
-`None` hoặc `NaN`.
+`NaN`.
+
+Các kết quả trong tài liệu được tạo với pandas 3.x. Nếu bạn dùng pandas 2.x,
+ô trống ở cột chữ sẽ hiển thị là `None`.
 
 ## Bước 3: Làm sạch bằng AutoCleaner
 
