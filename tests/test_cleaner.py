@@ -44,9 +44,9 @@ def test_input_dataframe_is_not_modified():
     assert df["age"].isna().sum() == 1
 
 
-def test_custom_null_values():
+def test_custom_missing_values():
     df = pd.DataFrame({"city": ["Hanoi", "N/A", "?"], "score": [8, -999, 6]})
-    out = AutoCleaner(null_values=["N/A", "?", -999]).fit_transform(df)
+    out = AutoCleaner(missing_values=["N/A", "?", -999]).fit_transform(df)
     assert out["city"].tolist() == ["Hanoi", "Unknown", "Unknown"]
     assert out["score"].tolist() == [8.0, 7.0, 6.0]
 
@@ -94,14 +94,14 @@ def test_non_dataframe_is_rejected():
 
 def test_numeric_null_marker_matches_its_string_form():
     df = pd.DataFrame({"score": ["8.5", "-999", "7.0"]})
-    out = AutoCleaner(null_values=[-999]).fit_transform(df)
+    out = AutoCleaner(missing_values=[-999]).fit_transform(df)
     assert out["score"].tolist() == [8.5, 7.75, 7.0]
 
 
 def test_string_dtype_columns_are_handled_like_object_columns():
     # pandas 3 lưu chuỗi ở StringDtype; dtype="string" tái hiện điều đó trên cả pandas 2.
     df = pd.DataFrame({"price": [" 10", "-999", None]}, dtype="string")
-    out = AutoCleaner(null_values=[-999]).fit_transform(df)
+    out = AutoCleaner(missing_values=[-999]).fit_transform(df)
     assert pd.api.types.is_numeric_dtype(out["price"])
     assert out["price"].tolist() == [10.0, 10.0, 10.0]
 

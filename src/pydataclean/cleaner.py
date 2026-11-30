@@ -36,7 +36,7 @@ class AutoCleaner:
     Args:
         numeric_strategy: Cách tính giá trị điền cho cột số, ``"median"`` (mặc định) hoặc ``"mean"``.
         categorical_fill: Giá trị điền cho cột không phải số. Mặc định ``"Unknown"``.
-        null_values: Danh sách giá trị cần coi là khuyết thiếu, ví dụ ``["N/A", "?", -999]``.
+        missing_values: Danh sách giá trị cần coi là khuyết thiếu, ví dụ ``["N/A", "?", -999]``.
         convert_dtypes: Nếu ``True``, chuỗi rỗng hoặc chỉ có khoảng trắng được coi là khuyết thiếu,
             và cột chuỗi chứa toàn số được chuyển sang kiểu số.
 
@@ -46,21 +46,21 @@ class AutoCleaner:
     """
 
     def __init__(self, numeric_strategy: str = "median", categorical_fill: Any = "Unknown",
-                 null_values: Iterable[Any] | None = None, convert_dtypes: bool = True) -> None:
+                 missing_values: Iterable[Any] | None = None, convert_dtypes: bool = True) -> None:
         if numeric_strategy not in NUMERIC_STRATEGIES:
             raise ValueError(f"numeric_strategy phải là một trong {NUMERIC_STRATEGIES}")
         self.numeric_strategy = numeric_strategy
         self.categorical_fill = categorical_fill
-        self.null_values = list(null_values) if null_values is not None else []
+        self.missing_values = list(missing_values) if missing_values is not None else []
         self.convert_dtypes = convert_dtypes
         self.fill_values_: dict[str, Any] | None = None
         self.report_: dict[str, int] = {}
 
     def _prepare(self, data_frame: pd.DataFrame) -> pd.DataFrame:
         df = data_frame.copy()
-        if self.null_values:
+        if self.missing_values:
             # Dữ liệu đọc từ CSV thường là chuỗi: -999 phải khớp cả "-999".
-            markers = self.null_values + [str(v) for v in self.null_values if not isinstance(v, str)]
+            markers = self.missing_values + [str(v) for v in self.missing_values if not isinstance(v, str)]
             df = df.replace(markers, np.nan).infer_objects()
         if self.convert_dtypes:
             for column in df.columns:
