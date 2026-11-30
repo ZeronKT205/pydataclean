@@ -1,0 +1,12 @@
+# Cấu hình markdownlint cho tài liệu tiếng Việt
+default: true
+
+# Câu tiếng Việt có dấu thường dài, không giới hạn độ dài dòng.
+MD013: false
+
+# CHANGELOG lặp lại các mục ### Added, ### Fixed ở mỗi phiên bản.
+MD024:
+  siblings_only: true
+
+# README dùng emoji trong tiêu đề theo mẫu của đề bài.
+MD026: false

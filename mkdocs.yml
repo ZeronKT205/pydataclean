@@ -1,0 +1,58 @@
+site_name: PyDataClean Documentation
+site_url: https://zeronkt205.github.io/pydataclean/
+site_description: Thư viện làm sạch dữ liệu tự động cho Pandas DataFrame
+repo_url: https://github.com/ZeronKT205/pydataclean
+repo_name: ZeronKT205/pydataclean
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Đoàn Kim Tài – MIT License
+
+theme:
+  name: material
+  language: vi
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Trang chủ: index.md
+  - 🎓 Tutorials:
+      - Bài học đầu tiên: tutorials/first-clean.md
+  - 💡 How-To Guides:
+      - Xử lý Null tùy chỉnh: how-to/handle-custom-null.md
+  - 📖 Technical Reference:
+      - AutoCleaner API: reference/api-autocleaner.md
+  - 🧠 Explanation:
+      - Kiến trúc & Thuật toán: explanation/architecture-design.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+# Lỗi tài liệu (link nội bộ hỏng, trang không có trong nav...) phải làm build thất bại.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
