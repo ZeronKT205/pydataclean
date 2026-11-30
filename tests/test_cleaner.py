@@ -35,3 +35,16 @@ def test_transform_before_fit():
 
 def test_clean_shortcut():
     assert clean(sample()).isna().sum().sum() == 0
+
+
+def test_input_dataframe_is_not_modified():
+    df = sample()
+    AutoCleaner().fit_transform(df)
+    assert df["age"].isna().sum() == 1
+
+
+def test_custom_null_values():
+    df = pd.DataFrame({"city": ["Hanoi", "N/A", "?"], "score": [8, -999, 6]})
+    out = AutoCleaner(null_values=["N/A", "?", -999]).fit_transform(df)
+    assert out["city"].tolist() == ["Hanoi", "Unknown", "Unknown"]
+    assert out["score"].tolist() == [8.0, 7.0, 6.0]
