@@ -1,0 +1,79 @@
+name: Documentation Quality & Deploy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Quyền mặc định tối thiểu. Chỉ job deploy mới được cấp quyền ghi.
+permissions:
+  contents: read
+
+jobs:
+  lint-and-check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+
+      # 1. Quét lỗi cú pháp Markdown
+      - name: Markdown Linting
+        uses: nosborn/github-action-markdown-cli@9b5e871c11cc0649c5ac2526af22e23525fa344d # v3.3.0
+        with:
+          files: "docs/ README.md CONTRIBUTING.md CHANGELOG.md SECURITY.md"
+          config_file: .markdownlint.yaml
+
+      # 2. Quét liên kết hỏng (Link Checker - 404)
+      - name: Check Broken Links (Lychee)
+        uses: lycheeverse/lychee-action@22134d37a1fff6c2974df9c92a7c7e1e86a08f9c # v1.9.0
+        with:
+          args: --verbose --no-progress './docs/**/*.md' './README.md' './CONTRIBUTING.md' './CHANGELOG.md' './SECURITY.md'
+          fail: true # v1.9.0 mặc định fail=false, link hỏng sẽ không chặn pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Install package with docs tooling
+        run: pip install -e ".[dev,docs]"
+
+      # 3. Chạy thật mọi ví dụ trong README và docs/, so khớp kết quả in ra
+      - name: Test code examples in documentation
+        run: pytest tests/test_docs_examples.py -v
+
+      # 4. Build trang tài liệu, mọi cảnh báo (link nội bộ hỏng...) đều là lỗi
+      - name: Build docs (strict)
+        run: mkdocs build --strict
+
+  deploy-docs:
+    needs: lint-and-check-links
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # cần để push nhánh gh-pages
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.10"
+
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material
+
+      - name: Configure Git author for gh-deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # 5. Tự động Build & Deploy lên nhánh gh-pages
+      - name: Deploy to GitHub Pages
+        run: mkdocs gh-deploy --force
