@@ -117,3 +117,29 @@ def clean(data_frame: pd.DataFrame | None = None, *, df_input: pd.DataFrame | No
     """Làm sạch DataFrame trong một lệnh: ``clean(df)`` tương đương ``AutoCleaner().fit_transform(df)``."""
     df = _resolve_frame(data_frame, df_input, "clean")
     return AutoCleaner(**kwargs).fit_transform(df)
+
+
+def detect_outliers(data_frame: pd.DataFrame, columns: Iterable[str] | None = None,
+                    factor: float = 1.5) -> pd.DataFrame:
+    """Đánh dấu giá trị ngoại lai theo quy tắc IQR (Tukey's fences).
+
+    Một giá trị là ngoại lai nếu nằm ngoài ``[Q1 - factor*IQR, Q3 + factor*IQR]``.
+    Trả về DataFrame kiểu bool cùng index, chỉ gồm các cột số được kiểm tra.
+    Giá trị khuyết thiếu không bao giờ bị coi là ngoại lai.
+    """
+    if not isinstance(data_frame, pd.DataFrame):
+        raise TypeError("detect_outliers: 'data_frame' phải là pandas.DataFrame.")
+    if factor <= 0:
+        raise ValueError("detect_outliers: 'factor' phải lớn hơn 0.")
+    selected = list(columns) if columns is not None else [
+        c for c in data_frame.columns if pd.api.types.is_numeric_dtype(data_frame[c])
+    ]
+    mask = pd.DataFrame(index=data_frame.index)
+    for column in selected:
+        series = data_frame[column]
+        if not pd.api.types.is_numeric_dtype(series):
+            raise TypeError(f"detect_outliers: cột '{column}' không phải kiểu số.")
+        q1, q3 = series.quantile(0.25), series.quantile(0.75)
+        spread = factor * (q3 - q1)
+        mask[column] = ((series < q1 - spread) | (series > q3 + spread)).fillna(False)
+    return mask
