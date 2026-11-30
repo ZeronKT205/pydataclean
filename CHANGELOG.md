@@ -6,6 +6,11 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/lang/vi/).
 
 ## [Unreleased]
 
+### Added
+
+- Hàm `detect_outliers()` đánh dấu giá trị ngoại lai theo quy tắc IQR
+  (Tukey's fences), có thể chọn cột và hệ số `factor` (#5).
+
 ## [1.2.1] - 2026-11-30
 
 ### Fixed

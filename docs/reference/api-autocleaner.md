@@ -3,7 +3,7 @@
 Tài liệu tra cứu cho phiên bản **1.2.x**. Mọi tên đều được xuất từ gói gốc:
 
 ```text
-from pydataclean import AutoCleaner, clean
+from pydataclean import AutoCleaner, clean, detect_outliers
 ```
 
 ## `AutoCleaner`
@@ -57,6 +57,53 @@ clean(data_frame: pandas.DataFrame, **kwargs) -> pandas.DataFrame
 
 Hàm tiện ích, tương đương `AutoCleaner(**kwargs).fit_transform(data_frame)`.
 Mọi tham số khởi tạo của `AutoCleaner` đều truyền được qua `**kwargs`.
+
+## `detect_outliers`
+
+Chưa phát hành, có trên nhánh `main` (mục `[Unreleased]` của CHANGELOG).
+
+```text
+detect_outliers(
+    data_frame: pandas.DataFrame,
+    columns: Iterable[str] | None = None,
+    factor: float = 1.5,
+) -> pandas.DataFrame
+```
+
+Đánh dấu giá trị nằm ngoài khoảng `[Q1 - factor*IQR, Q3 + factor*IQR]`, với
+`IQR = Q3 - Q1`.
+
+| Tham số | Kiểu | Mặc định | Mô tả |
+| --- | --- | --- | --- |
+| `data_frame` | `pandas.DataFrame` | bắt buộc | Dữ liệu cần kiểm tra. Không bị thay đổi. |
+| `columns` | `Iterable[str] \| None` | `None` | Các cột cần kiểm tra. `None` nghĩa là mọi cột số. |
+| `factor` | `float` | `1.5` | Hệ số nhân IQR. `3` thường dùng để chỉ bắt ngoại lai cực đoan. |
+
+Trả về DataFrame kiểu `bool`, cùng index, chỉ gồm các cột đã kiểm tra. Giá trị
+khuyết thiếu luôn là `False`.
+
+| Ngoại lệ | Khi nào |
+| --- | --- |
+| `TypeError` | `data_frame` không phải DataFrame, hoặc cột trong `columns` không phải kiểu số. |
+| `ValueError` | `factor` nhỏ hơn hoặc bằng 0. |
+
+```python
+import pandas as pd
+from pydataclean import detect_outliers
+
+salaries = pd.DataFrame({"salary": [10, 11, 12, 13, 500, None]})
+print(detect_outliers(salaries))
+```
+
+```text
+   salary
+0   False
+1   False
+2   False
+3   False
+4    True
+5   False
+```
 
 ## Thay đổi phá vỡ tương thích và deprecation
 

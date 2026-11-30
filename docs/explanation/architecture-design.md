@@ -80,4 +80,6 @@ dụng lộ trình 3 bước theo Semantic Versioning:
 
 - Mọi cột số dùng chung một chiến lược. Chưa thể chọn chiến lược riêng cho từng cột.
 - `null_values` áp dụng cho toàn bảng, chưa thể khai báo riêng theo cột.
-- Thư viện chỉ điền giá trị khuyết, chưa phát hiện hay xử lý giá trị ngoại lai.
+- `detect_outliers()` (chưa phát hành) chỉ **đánh dấu** ngoại lai. Thư viện không tự xóa
+  hay thay thế chúng, vì một giá trị bất thường có thể là lỗi nhập liệu nhưng cũng có
+  thể là dữ liệu thật quan trọng. Quyết định đó thuộc về người phân tích.
