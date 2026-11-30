@@ -3,4 +3,4 @@
 from .cleaner import AutoCleaner, clean
 
 __all__ = ["AutoCleaner", "clean"]
-__version__ = "1.1.0"
+__version__ = "1.2.0"
